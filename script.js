@@ -70,7 +70,7 @@ form.addEventListener("submit", (e) => {
   const lignes = [
     "Bonjour *Mawulolo Services Pro*,",
     "",
-    "Je me permets de vous contacter afin d'obtenir un devis pour l'organisation de mon événement, dont voici les détails :",
+    `Je m'appelle *${nom}* et je me permets de vous contacter afin d'obtenir un devis pour l'organisation de mon événement, dont voici les détails :`,
     "",
     `🎉 *Type d'événement :* ${type}`,
     date ? `📅 *Date prévue :* ${date}` : null,
