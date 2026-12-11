@@ -66,23 +66,30 @@ form.addEventListener("submit", (e) => {
   const lieu = form.lieu.value.trim();
   const message = form.message.value.trim();
 
-  // Message mis en forme pour WhatsApp (*texte* = gras)
+  // Message mis en forme pour WhatsApp (*texte* = gras), ton formel
   const lignes = [
-    "Bonjour *Mawulolo Services Pro* 👋",
-    "Je souhaite recevoir un devis pour mon événement.",
+    "Bonjour *Mawulolo Services Pro*,",
     "",
-    `🎉 *Événement :* ${type}`,
-    date ? `📅 *Date :* ${date}` : null,
-    invites ? `👥 *Invités :* ${invites} ${invites === "1" ? "personne" : "personnes"}` : null,
+    "Je me permets de vous contacter afin d'obtenir un devis pour l'organisation de mon événement, dont voici les détails :",
+    "",
+    `🎉 *Type d'événement :* ${type}`,
+    date ? `📅 *Date prévue :* ${date}` : null,
+    invites ? `👥 *Nombre d'invités :* ${invites} ${invites === "1" ? "personne" : "personnes"}` : null,
     lieu ? `📍 *Lieu :* ${lieu}` : null,
   ];
   if (services.length) {
-    lignes.push("", "*Services souhaités :*", ...services.map((s) => `✅ ${s}`));
+    lignes.push("", "📋 *Prestations souhaitées :*", ...services.map((s) => `✅ ${s}`));
   }
   if (message) {
-    lignes.push("", "*Mes précisions :*", message);
+    lignes.push("", "📝 *Informations complémentaires :*", message);
   }
-  lignes.push("", "Merci d'avance,", nom);
+  lignes.push(
+    "",
+    "Je reste à votre disposition pour tout complément d'information et vous remercie par avance pour votre retour.",
+    "",
+    "Cordialement,",
+    `*${nom}*`
+  );
 
   const texte = lignes.filter((l) => l !== null).join("\n");
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
