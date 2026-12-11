@@ -186,8 +186,8 @@ p  { margin: 0 0 1em; }
   background:
     linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 35%, rgba(0,0,0,0.18) 100%),
     var(--rouge);
-  border-top: 3px solid var(--rouge-fonce);
-  border-bottom: 3px solid var(--rouge-fonce);
+  border-top: 4px solid var(--or);
+  border-bottom: 4px solid var(--or);
   box-shadow: 0 8px 0 var(--argent);
   overflow: hidden;
 }
@@ -387,6 +387,7 @@ p  { margin: 0 0 1em; }
 .inventaire div:nth-child(2) dt::before { background: var(--orange); }
 .inventaire div:nth-child(3) dt::before { background: var(--vert); }
 .inventaire div:nth-child(4) dt::before { background: var(--fuchsia); }
+.inventaire div:nth-child(5) dt::before { background: var(--violet); }
 .inventaire dd { margin: 0; color: var(--gris-texte); }
 .note { color: var(--gris-texte); }
 .note a { color: var(--rouge); font-weight: 600; }
@@ -565,6 +566,7 @@ p  { margin: 0 0 1em; }
   padding: 3.5rem 0 2.5rem;
 }
 .footer-logo { height: 96px; width: auto; margin-bottom: 0.8rem; }
+.footer-accroche { font-weight: 600; margin-top: 0.4rem; }
 .footer-col h3 { font-size: 0.95rem; margin-bottom: 0.9rem; }
 .footer-col a { display: block; text-decoration: none; color: var(--gris-texte); padding: 0.25rem 0; font-size: 0.93rem; }
 .footer-col a:hover { color: var(--rouge); }
