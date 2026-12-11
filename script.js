@@ -59,21 +59,32 @@ form.addEventListener("submit", (e) => {
 
   const services = [...form.querySelectorAll('input[name="services"]:checked')].map((c) => c.value);
   const date = form.date.value
-    ? new Date(form.date.value + "T00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })
+    ? new Date(form.date.value + "T00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
     : "";
 
-  const details = [
-    `• Nom : ${nom}`,
-    `• Événement : ${type}`,
-    date ? `• Date : ${date}` : null,
-    form.invites.value ? `• Invités : ${form.invites.value}` : null,
-    form.lieu.value.trim() ? `• Lieu : ${form.lieu.value.trim()}` : null,
-    services.length ? `• Services : ${services.join(", ")}` : null,
-  ].filter(Boolean);
-
-  let texte = "Bonjour Mawulolo Services Pro, je souhaite un devis.\n\n" + details.join("\n");
+  const invites = form.invites.value;
+  const lieu = form.lieu.value.trim();
   const message = form.message.value.trim();
-  if (message) texte += "\n\n" + message;
+
+  // Message mis en forme pour WhatsApp (*texte* = gras)
+  const lignes = [
+    "Bonjour *Mawulolo Services Pro* 👋",
+    "Je souhaite recevoir un devis pour mon événement.",
+    "",
+    `🎉 *Événement :* ${type}`,
+    date ? `📅 *Date :* ${date}` : null,
+    invites ? `👥 *Invités :* ${invites} ${invites === "1" ? "personne" : "personnes"}` : null,
+    lieu ? `📍 *Lieu :* ${lieu}` : null,
+  ];
+  if (services.length) {
+    lignes.push("", "*Services souhaités :*", ...services.map((s) => `✅ ${s}`));
+  }
+  if (message) {
+    lignes.push("", "*Mes précisions :*", message);
+  }
+  lignes.push("", "Merci d'avance,", nom);
+
+  const texte = lignes.filter((l) => l !== null).join("\n");
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
 });
 
